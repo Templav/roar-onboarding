@@ -1,0 +1,145 @@
+<mujoco model="differential_drive_robot">
+
+    <compiler angle="degree"/>
+
+    <option timestep="0.002"
+            gravity="0 0 -9.81"
+            integrator="implicitfast"
+            iterations="100"
+            tolerance="1e-8"/>
+
+    <visual>
+        <global offwidth="1280" offheight="720"/>
+    </visual>
+
+    <asset>
+        <material name="blue" rgba="0.2 0.4 0.9 1"/>
+        <material name="black" rgba="0.1 0.1 0.1 1"/>
+        <material name="ground" rgba="0.8 0.8 0.8 1"/>
+    </asset>
+
+    <worldbody>
+
+        <light pos="0 0 3" dir="0 0 -1"/>
+
+        <!-- Ground -->
+        <geom name="floor"
+              type="plane"
+              size="10 10 0.1"
+              material="ground"
+              friction="1.0 0.005 0.0001"/>
+
+        <!-- Main robot body -->
+        <body name="robot" pos="0 0 0.15">
+
+            <freejoint/>
+
+            <!-- Chassis -->
+            <geom name="chassis"
+                  type="box"
+                  size="0.20 0.15 0.05"
+                  mass="2.0"
+                  material="blue"/>
+
+            <!-- Left wheel -->
+            <body name="left_wheel" pos="0 0.18 -0.05">
+
+                <joint name="left_joint"
+                       type="hinge"
+                       axis="0 1 0"
+                       damping="0.1"/>
+
+                <geom name="left_wheel_geom"
+                      type="cylinder"
+                      size="0.10 0.03"
+                      euler="90 0 0"
+                      mass="0.2"
+                      material="black"
+                      friction="1.0 0.005 0.0001"/>
+
+            </body>
+
+            <!-- Right wheel -->
+            <body name="right_wheel" pos="0 -0.18 -0.05">
+
+                <joint name="right_joint"
+                       type="hinge"
+                       axis="0 1 0"
+                       damping="0.1"/>
+
+                <geom name="right_wheel_geom"
+                      type="cylinder"
+                      size="0.10 0.03"
+                      euler="90 0 0"
+                      mass="0.2"
+                      material="black"
+                      friction="1.0 0.005 0.0001"/>
+
+            </body>
+
+            <!-- Rear supporting caster -->
+            <body name="caster" pos="-0.15 0 -0.10">
+
+                <geom name="caster_geom"
+                      type="sphere"
+                      size="0.045"
+                      mass="0.05"
+                      friction="0.01 0.001 0.0001"
+                      rgba="0.5 0.5 0.5 1"/>
+
+            </body>
+
+        </body>
+
+        <!-- Dummy body used only for friction slider -->
+        <body name="friction_dummy" pos="0 0 -10">
+
+            <joint name="friction_joint"
+                   type="slide"
+                   axis="1 0 0"
+                   damping="1"/>
+
+            <geom name="dummy_geom"
+                  type="sphere"
+                  size="0.01"
+                  mass="0.001"
+                  contype="0"
+                  conaffinity="0"
+                  rgba="0 0 0 0"/>
+
+        </body>
+
+    </worldbody>
+
+    <!-- Actuators -->
+    <actuator>
+
+        <!-- Fixed-speed left motor, controlled by Python -->
+        <velocity name="left_motor"
+                  joint="left_joint"
+                  kv="0.2"
+                  ctrlrange="-10 10"
+                  ctrllimited="true"/>
+
+        <!-- Fixed-speed right motor, controlled by Python -->
+        <velocity name="right_motor"
+                  joint="right_joint"
+                  kv="0.2"
+                  ctrlrange="-10 10"
+                  ctrllimited="true"/>
+
+        <!-- Friction slider, read by Python -->
+        <general name="friction_coefficient"
+                 joint="friction_joint"
+                 gainprm="0"
+                 ctrlrange="0.1 2.0"
+                 ctrllimited="true"/>
+
+    </actuator>
+
+    <keyframe>
+        <key name="initial"
+             ctrl="0 0 1.0"/>
+    </keyframe>
+
+</mujoco>
