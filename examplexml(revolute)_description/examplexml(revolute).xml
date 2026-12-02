@@ -1,0 +1,38 @@
+<mujoco model="examplexml(revolute)">
+  <compiler angle="radian"/>
+
+  <asset>
+    <mesh name="base_link" content_type="model/stl" file="meshes/base_link.stl" scale="0.01 0.01 0.01"/>
+    <mesh name="Component2_1" content_type="model/stl" file="meshes/Component2_1.stl" scale="0.01 0.01 0.01"/>
+  </asset>
+
+  <statistic center="0 0 0.05" extent="0.3"/>
+
+  <visual>
+    <global elevation="-25" azimuth="135"/>
+    <map znear="0.001" zfar="50"/>
+  </visual>
+
+  <worldbody>
+    <light diffuse="0.9 0.9 0.9" pos="0 0 1" dir="0 0 -1"/>
+    <camera name="main_cam" pos="0.3 -0.3 0.5" mode="targetbody" target="Component2_1"/>
+    <geom quat="1 0 0 0" type="mesh" mesh="base_link"/>
+    <body name="Component2_1">
+      <inertial pos="0 0 0" mass="1" diaginertia="0.001 0.001 0.001"/>
+      <joint name="Revolute 1" axis="0 0 -1" limited="false"/>
+      <geom quat="1 0 0 0" type="mesh" mesh="Component2_1" rgba="0 0 1 1"/>
+    </body>
+    <body name="Component2_2" pos="0 0.1 20">
+      <joint type="free"/>
+      <geom type="sphere" size="0.02" rgba="0 0.9 0 1"/>
+    </body>
+    <body name="boh" pos="0 0 15" euler="0 0 45" >
+      <joint type="free"/>
+      <geom type="box" size="0.02 0.02 0.02" rgba="1 0 0 1"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <velocity name="motor" joint="Revolute 1" kv="1" ctrlrange="-20 20"/>
+  </actuator>
+</mujoco>
