@@ -1,0 +1,57 @@
+<?xml version="1.0" ?>
+<robot name="examplexml(revolute)" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find examplexml(revolute)_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find examplexml(revolute)_description)/urdf/examplexml(revolute).trans" />
+<xacro:include filename="$(find examplexml(revolute)_description)/urdf/examplexml(revolute).gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="-2.410854032531627e-14 -2.4143548470598636e-18 -0.0042218904847256215" rpy="0 0 0"/>
+    <mass value="0.0034028346712294405"/>
+    <inertia ixx="0.0" iyy="0.0" izz="0.0" ixy="-0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Component2_1">
+  <inertial>
+    <origin xyz="9.560727266711317e-14 -0.00475707770594639 0.013208493162072489" rpy="0 0 0"/>
+    <mass value="1"/>
+    <inertia ixx="0.001" iyy="0.001" izz="0.001" ixy="-0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.0 -0.0 -0.0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="meshes/Component2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.0 -0.0 -0.0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="meshes/Component2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="Revolute 1" type="revolute">
+  <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="Component2_1"/>
+  <axis xyz="0.0 0.0 -1.0"/>
+  <limit upper="3.141593" lower="0.0" effort="100" velocity="100"/>
+</joint>
+
+</robot>
