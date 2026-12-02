@@ -1,11 +1,10 @@
 # E3: Embodied AI Loop — Teleoperate, Record, Train, Evaluate
 
 ## Overview
-Instead of hand-coding every trajectory or rule, embodied AI learns robot policies from demonstrations and iterative evaluation across simulation and real hardware. In our lab workflow, generated worlds and variations from the simulation pipeline can also produce training and test scenes alongside teleoperated demonstrations[cite: 1].
+Instead of programming every movement by hand, embodied AI trains policies from demonstrations and evaluates them across simulation and real hardware. Generated worlds and variations from the ProcessAI simulation pipeline can also supply training and test scenes alongside teleoperated demonstrations.
 
-## The Four-Stage Loop
-
-1. **Teleoperate:** A human operator controls the robot (such as a leader-follower arm setup like SO-101, VR controllers, or a simulated/real robot) to demonstrate a task cleanly and consistently[cite: 1]. Keeping cameras fixed, keeping each dataset focused on one clear task instruction, and discarding failed or messy episodes improves data quality[cite: 1].
-2. **Record:** Demonstrations are captured as episodes containing observations (camera images, joint states) and actions, stored in `LeRobotDataset` format (MP4 video + Parquet tables in v3.0, or ROS 2 bags converted to LeRobot format)[cite: 1]. Inspecting video and joint plots before training helps catch recording or sensor issues early[cite: 1].
-3. **Train:** A policy network (such as ACT—Action Chunking Transformer—which predicts chunks of future actions to reduce jitter and compounding error, or other imitation/VLA policies) is trained on the recorded episodes[cite: 1]. Training and validation loss curves are monitored and checkpoints are saved, while keeping in mind that low loss alone does not guarantee task success[cite: 1].
-4. **Evaluate:** Checkpoints are tested under a fixed evaluation protocol (such as a consistent set of starting conditions, recorded outcomes, and success rates reported as `x of N`) in simulation and, under supervision with safety limits and an e-stop ready, on the real robot[cite: 1]. Failure cases guide what new demonstrations or domain randomisation to collect next[cite: 1].
+## Four-Stage Loop
+1. **Teleoperate:** A human operator demonstrates a task on a real or simulated robot (such as an SO-101 leader-follower arm or VR controllers). Keep camera positions fixed, scope each dataset to one clear task instruction, and drop failed or messy episodes.
+2. **Record:** Episodes containing observations (camera frames, joint states) and actions are saved in `LeRobotDataset` format (MP4 video and Parquet tables in v3.0, or ROS 2 bags converted to LeRobot format). Always inspect video and joint plots before training.
+3. **Train:** A policy model—such as ACT (Action Chunking Transformer), which predicts chunks of future actions to reduce jitter and compounding error, or diffusion/VLA policies—is trained on the episodes. Track training and validation loss curves and save checkpoints, recognizing that low loss alone does not guarantee task success.
+4. **Evaluate:** Test checkpoints under a consistent protocol (fixed starting setups, recorded outcomes, and success rates reported as `x of N`) in simulation first, and on the real robot under supervision with speed limits and an emergency stop within reach. Use failures to guide what data or domain randomisation to collect next.
