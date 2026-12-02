@@ -1,0 +1,85 @@
+<?xml version="1.0" ?>
+<robot name="2wheel_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find 2wheel_robot_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find 2wheel_robot_description)/urdf/2wheel_robot.trans" />
+<xacro:include filename="$(find 2wheel_robot_description)/urdf/2wheel_robot.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="0.025 -0.017500000000008085 -0.01" rpy="0 0 0"/>
+    <mass value="0.19933268779133484"/>
+    <inertia ixx="1.7e-05" iyy="5e-05" izz="5.4e-05" ixy="0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://2wheel_robot_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://2wheel_robot_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="l_wheel_1">
+  <inertial>
+    <origin xyz="0.0025000000000000005 -2.310651670001107e-15 1.9845236565174673e-15" rpy="0 0 0"/>
+    <mass value="0.007816133496231205"/>
+    <inertia ixx="3e-06" iyy="1e-06" izz="1e-06" ixy="-0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.01 0.0175 0.01" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://2wheel_robot_description/meshes/l_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.01 0.0175 0.01" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://2wheel_robot_description/meshes/l_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="r_wheel_1">
+  <inertial>
+    <origin xyz="-0.0024999999999999883 -2.366162821232365e-15 1.9307472287621863e-15" rpy="0 0 0"/>
+    <mass value="0.007816133496231205"/>
+    <inertia ixx="3e-06" iyy="1e-06" izz="1e-06" ixy="-0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.06 0.0175 0.01" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://2wheel_robot_description/meshes/r_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.06 0.0175 0.01" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://2wheel_robot_description/meshes/r_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="Revolute 1" type="revolute">
+  <origin xyz="-0.01 -0.0175 -0.01" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="l_wheel_1"/>
+  <axis xyz="-1.0 0.0 0.0"/>
+  <limit upper="0.0" lower="0.0" effort="100" velocity="100"/>
+</joint>
+
+<joint name="Revolute 2" type="continuous">
+  <origin xyz="0.06 -0.0175 -0.01" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="r_wheel_1"/>
+  <axis xyz="1.0 0.0 0.0"/>
+</joint>
+
+</robot>

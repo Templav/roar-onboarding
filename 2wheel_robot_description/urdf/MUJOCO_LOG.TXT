@@ -1,0 +1,8 @@
+WARNING Wed Dec  2 11:41:32 2026: joint 'Revolute 1' has equal lower and upper limits, limit ignored
+
+WARNING Wed Dec  2 11:47:53 2026: joint 'Revolute 1' has equal lower and upper limits, limit ignored
+
+WARNING Wed Dec  2 11:51:55 2026: joint 'Revolute 1' has equal lower and upper limits, limit ignored
+
+WARNING Wed Dec  2 11:54:42 2026: joint 'Revolute 1' has equal lower and upper limits, limit ignored
+
